@@ -1,0 +1,30 @@
+{
+  "name": "codex-chat-clips",
+  "version": "0.3.1",
+  "description": "多选 Codex 会话，保存原文与附件，确认后复制本地链接。",
+  "author": {
+    "name": "Zhaoxinyuan"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "会话摘录",
+    "shortDescription": "选几段会话，保存并复制链接",
+    "longDescription": "在独立面板中多选主会话或侧边会话的消息和段落，保存带角色、时间与附件的 Markdown 和 JSON；确认后复制本地文件路径，并可打包 ZIP。所有记录保存在本机。",
+    "developerName": "Zhaoxinyuan",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "打开会话摘录，我想选择几段对话保存并复制链接。",
+      "列出我保存的会话摘录。"
+    ],
+    "brandColor": "#17855c",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

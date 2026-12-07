@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>会话摘录 · Codex Chat Clips</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <button id="toggle-threads" class="icon-button mobile-only" aria-label="打开会话列表" title="打开会话列表">☰</button>
+    <div class="brand-mark" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M5 4.5h15v12H12l-5 4v-4H5v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9h7M9 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+    <div class="brand-copy"><h1>会话摘录</h1><span>CODEX CHAT CLIPS</span></div>
+    <nav class="view-tabs" aria-label="页面"><button id="tab-selector" class="view-tab active" aria-current="page">选择会话</button><button id="tab-library" class="view-tab">摘录库 <span id="library-count" class="count-badge">0</span></button></nav>
+    <div class="local-badge"><span class="status-dot"></span><span id="connection-label">正在连接本地服务</span></div>
+  </header>
+
+  <main id="selector-view" class="workspace">
+    <aside class="thread-pane" aria-label="来源会话">
+      <div class="pane-heading"><h2>来源会话</h2><button id="refresh-threads" class="icon-button" aria-label="刷新会话列表" title="刷新会话列表">↻</button></div>
+      <div class="search-field"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="thread-search" type="search" placeholder="搜索会话名称" aria-label="搜索会话名称" autocomplete="off"></div>
+      <label class="archive-filter"><input id="include-archived" type="checkbox">包含已归档会话</label>
+      <div id="thread-list" class="thread-list" aria-live="polite"></div>
+      <button id="load-more" class="button button-quiet load-more" hidden>加载更多会话</button>
+      <div class="source-note"><span class="small-lock" aria-hidden="true">▣</span> 读取本机记录，原会话保持只读</div>
+    </aside>
+
+    <section class="conversation-pane" aria-label="会话消息">
+      <div class="conversation-heading"><div><p class="eyebrow">CONVERSATION</p><h2 id="thread-title">选一段对话，留住完整背景</h2><p id="thread-meta" class="subtle">从左侧选择主会话或侧边会话</p></div><div class="conversation-actions"><button id="select-all" class="button button-quiet" disabled>全选</button><button id="clear-selection" class="button button-quiet" disabled>清空</button></div></div>
+      <div id="message-list" class="message-list"><div class="empty-state initial-state"><div class="empty-illustration" aria-hidden="true"><span>“</span></div><h3>把有用的对话，带到下一处</h3><p>选择消息或其中的段落，保留原文、发言者、时间和附件。</p><div class="workflow"><span>选择</span><i>→</i><span>预览</span><i>→</i><span>保存并复制</span></div></div></div>
+      <div id="conversation-footnote" class="conversation-footnote" hidden>勾选整条消息；拖选正文后点「添加选段」。按住 Shift 可连续勾选。</div>
+    </section>
+
+    <aside class="selection-pane" aria-label="保存摘录">
+      <div class="selection-intro"><p class="eyebrow">YOUR EXCERPT</p><h2>这次，保存哪些？</h2><p>只带走你选中的部分。</p></div>
+      <div class="selection-summary"><div><strong id="selected-count">0</strong><span>条消息</span></div><div><strong id="selected-characters">0</strong><span>个字符</span></div></div>
+      <div id="selection-note" class="selection-note">在消息旁勾选，或选取消息中的段落。</div>
+      <label class="field-label" for="excerpt-title">摘录名称</label><input id="excerpt-title" class="text-input" placeholder="为这段记录起个名字" maxlength="160">
+      <fieldset class="save-options"><legend>附件</legend><label class="option-row"><input id="copy-assets" type="checkbox" checked><span>保存本地附件副本<small>图片与文件随记录一起存档</small></span></label><label class="option-row"><input id="download-remote" type="checkbox"><span>同时下载网络附件<small>未启用时保留原始网络链接</small></span></label></fieldset>
+      <label class="field-label" for="clipboard-format">确认后复制到剪贴板</label><select id="clipboard-format" class="text-input"><option value="path">完整文件路径</option><option value="markdown">Markdown 文件链接</option></select>
+      <div class="selection-bottom"><button id="preview-button" class="button button-primary button-wide" disabled>预览所选记录 <span aria-hidden="true">↗</span></button><p class="helper-text">确认后保存为 Markdown 与 JSON，<br>并复制链接，方便粘贴到其他对话。</p></div>
+    </aside>
+  </main>
+
+  <main id="library-view" class="library-workspace" hidden>
+    <section class="library-list-pane"><div class="pane-heading"><div><p class="eyebrow">SAVED EXCERPTS</p><h2>摘录库</h2></div><button id="refresh-library" class="icon-button" aria-label="刷新摘录库" title="刷新摘录库">↻</button></div><p class="subtle library-caption">保存的原文，随时继续使用。</p><div id="library-list" class="library-list"></div><p id="archive-location" class="archive-location"></p></section>
+    <section id="library-detail" class="library-detail"><div class="empty-state"><div class="empty-illustration" aria-hidden="true"><span>↗</span></div><h3>每份记录，都可以再次转交</h3><p>选择一份摘录，查看原文、复制路径或打包附件。</p></div></section>
+  </main>
+
+  <dialog id="preview-dialog" class="preview-dialog"><div class="dialog-heading"><div><p class="eyebrow">REVIEW BEFORE SAVING</p><h2>确认这份会话记录</h2><p id="preview-meta" class="subtle"></p></div><button id="close-preview" class="icon-button" aria-label="关闭预览">×</button></div><div id="preview-warnings" class="warning-list" hidden></div><pre id="preview-content" class="markdown-preview" tabindex="0"></pre><div class="dialog-footer"><span class="subtle">内容按原会话顺序保存</span><div><button id="cancel-preview" class="button button-secondary">返回调整</button><button id="confirm-save" class="button button-primary">确认保存并复制链接</button></div></div></dialog>
+
+  <dialog id="saved-dialog" class="saved-dialog"><div class="saved-icon" aria-hidden="true">✓</div><h2 id="saved-title">记录已保存</h2><p id="saved-message" class="subtle"></p><label class="field-label" for="saved-path">Markdown 文件路径</label><textarea id="saved-path" class="saved-path" readonly rows="3" aria-label="已保存文件的绝对路径"></textarea><div id="saved-warnings" class="warning-list" hidden></div><div class="saved-actions"><button id="saved-copy-link" class="button button-primary">复制文件链接</button><button id="saved-copy-path" class="button button-secondary">复制路径</button><button id="saved-zip" class="button button-secondary">导出完整 ZIP</button></div><button id="close-saved" class="button button-quiet button-wide">完成</button></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="fatal-error" class="fatal-error" hidden role="alert"><div class="fatal-card"><div class="brand-mark" aria-hidden="true">▣</div><h2>需要从插件入口打开</h2><p id="fatal-message">此页面需要本地服务提供的访问令牌。请通过插件重新打开会话摘录。</p></div></div>
+</body>
+</html>

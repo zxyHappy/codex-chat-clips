@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+task_plugin_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -n "${CODEX_MCP_NODE_PATH:-}" ]; then
+  exec "$CODEX_MCP_NODE_PATH" "$task_plugin_dir/scripts/mcp.mjs"
+fi
+if command -v node >/dev/null 2>&1; then
+  exec node "$task_plugin_dir/scripts/mcp.mjs"
+fi
+printf '%s\n' 'Chat Clips requires Node.js 22.13 or newer.' >&2
+exit 1

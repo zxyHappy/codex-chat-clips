@@ -1,0 +1,28 @@
+{
+  "name": "codex-chat-clips",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "description": "在本地选择、保存与转交 Codex 会话片段",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node scripts/cli.mjs open",
+    "serve": "node scripts/cli.mjs serve",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build-runtime.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@openai/mcp-extensions": "0.2.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "esbuild": "0.28.2"
+  }
+}

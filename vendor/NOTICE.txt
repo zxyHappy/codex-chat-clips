@@ -1,0 +1,6 @@
+@modelcontextprotocol/server 2.4.0 — Apache-2.0
+@modelcontextprotocol/core 2.4.0 — Apache-2.0
+@modelcontextprotocol/sdk 1.32.2 — MIT
+@modelcontextprotocol/ext-apps 1.7.5 — MIT
+@openai/mcp-extensions 0.2.1 — Apache-2.0
+zod 4.6.7 — MIT

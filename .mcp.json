@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "chat_clips": {
+      "command": "./scripts/launch-mcp",
+      "cwd": ".",
+      "args": [],
+      "env_vars": ["PATH", "HOME", "USERPROFILE", "CODEX_MCP_NODE_PATH", "CODEX_THREAD_ID", "CHAT_CLIPS_CODEX_HOME", "CHAT_CLIPS_DATA"],
+      "startup_timeout_sec": 10,
+      "tool_timeout_sec": 120
+    }
+  }
+}

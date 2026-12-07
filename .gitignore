@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+coverage/
+*.log
+
+# Local data and generated machine-specific files
+.env
+.env.*
+!.env.example
+launchers/
+docs/*.jpg
+docs/*.png
+/chat-clips/
+archives/
+runtime.json

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-chat-clips",
+  "version": "0.3.1",
+  "description": "选择并保存 Codex 会话片段，保留角色、时间和附件，确认后复制本地文件路径。",
+  "author": {
+    "name": "Zhaoxinyuan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "conversation",
+    "archive",
+    "clipboard",
+    "local",
+    "会话摘录"
+  ]
+}
